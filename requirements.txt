@@ -1,0 +1,77 @@
+# ================================================================
+# Nova AI Project -- Requirements
+# ================================================================
+#
+# CARA INSTALL CEPAT (semua sekaligus):
+#   python -m pip install -r requirements.txt
+#
+# CATATAN WINDOWS:
+#   Gunakan "python -m pip install ..." bukan "pip install ..."
+#   karena pip mungkin tidak ada di PATH.
+#
+# FILE INI MENCAKUP:
+#   - nova_chat.py          (chat terminal prototype)
+#   - nova_vtube.py         (chat + VTube Studio)
+#   - stream_nova/          (streaming YouTube/TikTok/Twitch)
+#   - ai_virtual_character/ (versi lengkap dengan NLP)
+# ================================================================
+
+
+# ----------------------------------------------------------------
+# WAJIB -- semua script butuh ini
+# ----------------------------------------------------------------
+openai>=1.0.0
+python-dotenv>=1.0.0
+colorama>=0.4.6
+
+
+# ----------------------------------------------------------------
+# TEXT-TO-SPEECH -- pilih salah satu atau keduanya
+# ----------------------------------------------------------------
+
+# pyttsx3: offline, pakai suara sistem (Windows/macOS/Linux)
+# Windows sudah punya suara bawaan (Microsoft Zira/David)
+# Tidak butuh internet
+pyttsx3>=2.90
+
+# edge-tts: online, suara Microsoft Neural
+# Suara Indonesia: id-ID-GadisNeural (perempuan), id-ID-ArdiNeural (laki-laki)
+# Kualitas lebih natural dari pyttsx3, butuh internet
+edge-tts>=6.1.9
+
+
+# ----------------------------------------------------------------
+# VTUBE STUDIO -- dibutuhkan nova_vtube.py
+# ----------------------------------------------------------------
+
+# websockets: koneksi WebSocket ke VTube Studio API
+websockets>=12.0
+
+
+# ----------------------------------------------------------------
+# PLATFORM STREAMING -- dibutuhkan stream_nova/
+# Install hanya platform yang kamu pakai
+# ----------------------------------------------------------------
+
+# YouTube Live chat reader
+pytchat>=0.5.5
+
+# TikTok Live chat reader
+TikTokLive>=6.0.0
+
+# Twitch chat reader (IRC bot)
+twitchio>=2.8.0
+
+
+# ----------------------------------------------------------------
+# SPEECH-TO-TEXT -- dibutuhkan ai_virtual_character/ (opsional)
+# ----------------------------------------------------------------
+
+# Library STT utama
+SpeechRecognition>=3.10.0
+
+# sounddevice: akses mikrofon (alternatif pyaudio yang lebih mudah)
+# Jika mau pakai pyaudio: python -m pip install pyaudio
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.24.0
